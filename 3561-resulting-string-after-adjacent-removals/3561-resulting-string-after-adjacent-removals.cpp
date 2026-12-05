@@ -1,24 +1,22 @@
 class Solution {
 public:
 
-    bool isConsecutive(char a, char b) {
-        return abs(a - b) == 1 || abs(a - b) == 25;
+    bool isconsecutive(char a, char b){
+        if(abs(a-b)==1 || abs(a-b)==25){
+            return true;
+        }
+        return false;
     }
 
     string resultingString(string s) {
-
-        string st = "";
-
-        for (char ch : s) {
-
-            if (!st.empty() && isConsecutive(st.back(), ch)) {
-                st.pop_back();
-            }
-            else {
-                st.push_back(ch);
+        string stk;
+        for(char ch : s){
+            if(!stk.empty() && isconsecutive(stk.back(), ch)){
+                stk.pop_back();
+            }else{
+                stk.push_back(ch);
             }
         }
-
-        return st;
+        return stk;
     }
 };
